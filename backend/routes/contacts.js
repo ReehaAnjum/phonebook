@@ -3,6 +3,14 @@ const router = express.Router();
 const Contact = require('../models/contact');
 
 // --------------------
+// Email Validation Helper
+// --------------------
+function validateEmail(email) {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return emailRegex.test(email);
+}
+
+// --------------------
 // GET all contacts
 // --------------------
 router.get('/', async (req, res) => {
@@ -32,6 +40,13 @@ router.post('/', async (req, res) => {
     if (phone.replace(/\D/g, '').length < 10) {
       return res.status(400).json({
         message: 'Phone number must have at least 10 digits'
+      });
+    }
+
+    // Email validation (if provided)
+    if (email && !validateEmail(email)) {
+      return res.status(400).json({
+        message: 'Please enter a valid email address'
       });
     }
 
@@ -87,6 +102,13 @@ router.put('/:id', async (req, res) => {
     if (phone.replace(/\D/g, '').length < 10) {
       return res.status(400).json({
         message: 'Phone number must have at least 10 digits'
+      });
+    }
+
+    // Email validation (if provided)
+    if (email && !validateEmail(email)) {
+      return res.status(400).json({
+        message: 'Please enter a valid email address'
       });
     }
 
